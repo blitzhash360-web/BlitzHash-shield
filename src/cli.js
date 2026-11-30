@@ -41,12 +41,15 @@ function printHelp(out = console.log) {
   out(`BlitzHash Shield — raise the cost of reverse-engineering your client JS
 
 Usage:
+  npx -y github:blitzhash360-web/BlitzHash-shield init [--obfuscate]   (wire into this project's build)
   npx -y github:blitzhash360-web/BlitzHash-shield <file-or-dir>
   npx -y github:blitzhash360-web/BlitzHash-shield inspect <file-or-dir>
   npx -y github:blitzhash360-web/BlitzHash-shield strip-maps <file-or-dir>
   npx -y github:blitzhash360-web/BlitzHash-shield demo
 
 Commands:
+  init                Install + wire Shield into this project's production build
+                      (Vite plugin or "build" script). See: init --help
   inspect             Read-only report of source maps, secret-shaped strings and
                       other things a human can still see in a ship folder
   strip-maps          Delete .map files and strip sourceMappingURL comments
@@ -215,6 +218,9 @@ function runDemo(options) {
 async function main(argv, io = {}) {
   const log = io.log || console.log;
   const err = io.err || console.error;
+  if (argv[0] === 'init') {
+    return require('./init').runInit(argv.slice(1), { log, err });
+  }
   const opts = parseArgs(argv);
 
   if (opts.version) {

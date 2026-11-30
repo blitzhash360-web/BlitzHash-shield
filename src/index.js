@@ -144,7 +144,8 @@ function collectFiles(input) {
   return out.sort();
 }
 
-function resolveOutPath(inputFile, inputRoot, out, singleFile) {
+function resolveOutPath(inputFile, inputRoot, out, singleFile, inPlace) {
+  if (inPlace) return inputFile;
   if (!out) return defaultOutputPath(inputFile);
   if (singleFile && looksLikeJsFile(out)) return out;
   const rel = path.relative(inputRoot, inputFile);
@@ -166,7 +167,7 @@ function shieldPaths(input, options = {}) {
   const root = fs.statSync(input).isDirectory() ? input : path.dirname(input);
   const singleFile = files.length === 1 && fs.statSync(input).isFile();
   const results = files.map((file) => {
-    const outPath = resolveOutPath(file, root, options.out, singleFile);
+    const outPath = resolveOutPath(file, root, options.out, singleFile, options.inPlace);
     return shieldFile(file, { ...options, out: outPath });
   });
   return { files: results };

@@ -1,7 +1,7 @@
 {
   "name": "@blitzhash/shield",
-  "version": "2.0.0",
-  "description": "BlitzHash Shield \u2014 anti-reverse-engineering toolkit for vibe-coded apps: inspect what a human can still see, strip source maps, and obfuscate shipped client JS. Raises the cost of copying \u2014 not unbreakable.",
+  "version": "2.1.0",
+  "description": "BlitzHash Shield — anti-reverse-engineering toolkit for vibe-coded apps: inspect what a human can still see, strip source maps, and obfuscate shipped client JS. Raises the cost of copying — not unbreakable.",
   "bin": {
     "shield": "./bin/shield.js",
     "blitzhash-shield": "./bin/shield.js"
@@ -20,6 +20,8 @@
     "src",
     "plugins",
     "fixtures",
+    "AGENTS.md",
+    "llms.txt",
     "LICENSE",
     "NOTICE",
     "README.md"
@@ -52,7 +54,15 @@
     "javascript-obfuscator": "^4.2.2"
   },
   "exports": {
-    ".": "./src/index.js",
-    "./vite": "./plugins/vite.js"
-  }
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./vite": {
+      "types": "./plugins/vite.d.ts",
+      "default": "./plugins/vite.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./src/index.d.ts"
 }
