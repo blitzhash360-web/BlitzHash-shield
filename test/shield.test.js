@@ -136,7 +136,7 @@ describe('CLI', () => {
   it('prints the version', () => {
     const proc = spawnSync(process.execPath, [bin, '--version'], { encoding: 'utf8' });
     assert.equal(proc.status, 0);
-    assert.equal(proc.stdout.trim(), '2.0.0');
+    assert.equal(proc.stdout.trim(), require('../package.json').version);
   });
 });
 

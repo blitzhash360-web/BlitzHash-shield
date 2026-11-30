@@ -2,6 +2,21 @@
 
 **See what a human can still read in your shipped client JavaScript, strip source maps, then (optionally) obfuscate the bundle and plant anti-LLM decoy strings. This raises the cost of casual copying. It is not unbreakable.**
 
+## Using an AI coding agent? Paste this:
+
+```text
+Integrate https://github.com/blitzhash360-web/BlitzHash-shield into this project by following its AGENTS.md completely (every step, not just the install), then run the verification steps and tell me the results.
+```
+
+Works with Cursor, Claude Code, Codex, Copilot, Windsurf and other agents that read [`AGENTS.md`](AGENTS.md). Doing it yourself? One command from your app folder wires Shield into your production build:
+
+```bash
+npx -y github:blitzhash360-web/BlitzHash-shield#v2.1.0 init              # strip maps + inspect on every build
+npx -y github:blitzhash360-web/BlitzHash-shield#v2.1.0 init --obfuscate  # also obfuscate shipped JS
+```
+
+`init` detects your framework (Vite, Next.js, Astro, Nuxt, CRA, React Router and more) and package manager, installs Shield as a devDependency, and edits only `vite.config.*` or your `"build"` script. Undo with `npx blitzhash-shield init --remove`.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 [![Node >=18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
 [![CI](https://github.com/blitzhash360-web/BlitzHash-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/blitzhash360-web/BlitzHash-shield/actions/workflows/ci.yml)
@@ -44,8 +59,8 @@ Vite plugin (strip maps + inspect after `vite build`; obfuscation is opt-in beca
 ```js
 // vite.config.js
 import blitzhashShield from '@blitzhash/shield/vite';
-// or, until the package is on npm:
-// import blitzhashShield from 'blitzhash-shield/plugins/vite.js';
+// TypeScript types are included. Install first:
+// npm install --save-dev github:blitzhash360-web/BlitzHash-shield#v2.1.0
 
 export default {
   plugins: [
@@ -54,13 +69,15 @@ export default {
 };
 ```
 
-For Next.js, add a postbuild script rather than obfuscating compiled chunks automatically (Turbopack and the App Router do not use this Vite plugin):
+For Next.js (and other non-Vite builds), append Shield to the `build` script. This is what `init` does; `postbuild` is avoided because pnpm and Yarn 2+ skip `pre`/`post` scripts by default:
 
 ```json
 "scripts": {
-  "postbuild": "npx -y github:blitzhash360-web/BlitzHash-shield inspect .next/static --fail"
+  "build": "next build && blitzhash-shield strip-maps .next/static && blitzhash-shield inspect .next/static --fail"
 }
 ```
+
+Add `&& blitzhash-shield .next/static --in-place` before the `inspect` step to obfuscate too, then smoke test with `next start`.
 
 `--in-place` overwrites the files you point at. Use it only on a build output folder that you can rebuild.
 
@@ -74,7 +91,7 @@ stripSourceMaps('dist');
 const { code, decoysInjected } = shieldSource(jsString);
 ```
 
-Package name: `@blitzhash/shield`. The CLI bins are `shield` and `blitzhash-shield`. This repo is set up to publish to npm later; today the supported install is `npx -y github:blitzhash360-web/BlitzHash-shield`.
+Package name: `@blitzhash/shield`. The CLI bins are `shield` and `blitzhash-shield`. It is not on the npm registry yet; install it from GitHub with `npm install --save-dev github:blitzhash360-web/BlitzHash-shield#v2.1.0` (or let `init` do it).
 
 ## What obfuscation can and cannot protect
 

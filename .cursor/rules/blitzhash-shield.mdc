@@ -1,0 +1,9 @@
+---
+description: BlitzHash Shield — how to integrate it into a host project end to end, or work on this repo
+alwaysApply: true
+---
+
+Read and follow AGENTS.md at the repo root (@AGENTS.md). It holds the full procedure.
+
+- Integrating Shield into a project: run every step of "Integrate Shield into a host project" (detect, baseline, `npx -y github:blitzhash360-web/BlitzHash-shield#v2.1.0 init`, build, smoke test, re-run baseline, report) and tick the Definition of done. Do not stop after installing the package.
+- Working on this repo: `npm ci && npm test && node bin/shield.js demo`.

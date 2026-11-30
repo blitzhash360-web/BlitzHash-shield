@@ -1,0 +1,9 @@
+# BlitzHash Shield
+
+> Node CLI + Vite plugin that, after a production build, strips source maps from shipped client JS, prints a read-only inspect report (source maps, secret-shaped strings), and optionally obfuscates the JS with anti-LLM decoy strings. Raises the cost of copying; not a security boundary.
+
+To add it to a project, an AI agent should follow AGENTS.md completely (not just install). One-command wiring: `npx -y github:blitzhash360-web/BlitzHash-shield#v2.1.0 init` (add `--obfuscate` for obfuscation), then build, smoke test, and re-run the host's checks.
+
+- [AGENTS.md](https://github.com/blitzhash360-web/BlitzHash-shield/blob/main/AGENTS.md): full integration procedure, Definition of done, troubleshooting, rollback
+- [README.md](https://github.com/blitzhash360-web/BlitzHash-shield/blob/main/README.md): what it does and its limits
+- [src/init.js](https://github.com/blitzhash360-web/BlitzHash-shield/blob/main/src/init.js): what init changes in a host project
