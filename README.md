@@ -136,7 +136,7 @@ Harder-to-read client JS is a speed bump, not a security boundary. Before real u
 - A map of what a stranger can already see in the live app (see [blitzhash-app-recon](https://github.com/blitzhash360-web/blitzhash-app-recon))
 - Backups, monitoring, and an honest look at whether the app will hold up
 
-**Want a second pair of eyes?** BlitzHash reviews AI-built apps. Book a free 15-minute launch review: https://calendly.com/blitzhash360/free-15-min-launch-review — or start at [blitzhash.com](https://blitzhash.com). Paid work is custom-quote after discovery.
+**Want a second pair of eyes?** BlitzHash reviews AI-built apps. Book a 15-minute launch review at [blitzhash.com/check](https://blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=BlitzHash-shield). Launch-Ready Check $299; Fix Sprint from $750.
 
 ## Related BlitzHash tools
 
@@ -158,4 +158,4 @@ MIT © BlitzHash
 
 ---
 
-Built by BlitzHash: need a senior team to check or scale your AI-built app? Free assessment at [https://blitzhash.com](https://blitzhash.com)
+Want a person to read your results? 15-minute launch review: [blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=BlitzHash-shield](https://blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=BlitzHash-shield)
